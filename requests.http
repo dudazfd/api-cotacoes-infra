@@ -1,0 +1,67 @@
+### Requisições de exemplo (IntelliJ HTTP Client ou extensão REST Client do VS Code)
+@base = http://localhost:8080
+
+### Listar produtos
+GET {{base}}/api/produtos
+
+### Filtrar por categoria
+GET {{base}}/api/produtos?categoria=STORAGE
+
+### Cadastrar produto
+POST {{base}}/api/produtos
+Content-Type: application/json
+
+{
+  "sku": "LIC-BKP-50",
+  "nome": "Licença de backup, pacote 50 workloads (1 ano)",
+  "fabricante": "Fabricante E",
+  "categoria": "LICENCA",
+  "precoCusto": 42000.00
+}
+
+### Cadastrar cliente (CNPJ validado)
+POST {{base}}/api/clientes
+Content-Type: application/json
+
+{
+  "razaoSocial": "Nova Empresa Ltda",
+  "cnpj": "11.444.777/0001-61",
+  "email": "ti@novaempresa.com.br"
+}
+
+### Criar cotação
+POST {{base}}/api/cotacoes
+Content-Type: application/json
+
+{
+  "clienteId": 1,
+  "margemPercentual": 22,
+  "descontoPercentual": 5,
+  "validade": "2027-12-31",
+  "itens": [
+    { "produtoId": 4, "quantidade": 1 },
+    { "produtoId": 6, "quantidade": 5 },
+    { "produtoId": 7, "quantidade": 1 }
+  ]
+}
+
+### Detalhar cotação
+GET {{base}}/api/cotacoes/1
+
+### Enviar ao cliente
+PATCH {{base}}/api/cotacoes/1/status
+Content-Type: application/json
+
+{ "status": "ENVIADA" }
+
+### Desconto que gera prejuízo (deve retornar 422)
+POST {{base}}/api/cotacoes
+Content-Type: application/json
+
+{
+  "clienteId": 2,
+  "margemPercentual": 10,
+  "descontoPercentual": 20,
+  "validade": "2027-12-31",
+  "itens": [ { "produtoId": 1, "quantidade": 1 } ]
+}
